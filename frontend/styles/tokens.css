@@ -1,0 +1,360 @@
+/* ==========================================================================
+   SovereignGuard — Design Tokens
+   Single source of truth for all design decisions.
+   Import this FIRST in globals.css
+   ========================================================================== */
+
+:root {
+  /* --------------------------------------------------------------------------
+     COLOR — Semantic, not decorative. Every token has a purpose.
+     ----------------------------------------------------------------------- */
+
+  /* Brand */
+  --color-brand: #3b82f6;
+  --color-brand-hover: #2563eb;
+  --color-brand-active: #1d4ed8;
+  --color-brand-subtle: rgba(59, 130, 246, 0.12);
+  --color-brand-focus: rgba(59, 130, 246, 0.35);
+
+  /* Semantic — Status */
+  --color-success: #10b981;
+  --color-success-hover: #059669;
+  --color-success-subtle: rgba(16, 185, 129, 0.12);
+  --color-success-focus: rgba(16, 185, 129, 0.35);
+
+  --color-warning: #f59e0b;
+  --color-warning-hover: #d97706;
+  --color-warning-subtle: rgba(245, 158, 11, 0.12);
+  --color-warning-focus: rgba(245, 158, 11, 0.35);
+
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-danger-subtle: rgba(239, 68, 68, 0.12);
+  --color-danger-focus: rgba(239, 68, 68, 0.35);
+
+  --color-info: #06b6d4;
+  --color-info-hover: #0891b2;
+  --color-info-subtle: rgba(6, 182, 212, 0.12);
+  --color-info-focus: rgba(6, 182, 212, 0.35);
+
+  /* Semantic — Tone variants for nav/accent */
+  --color-tone-red: var(--color-danger);
+  --color-tone-red-subtle: var(--color-danger-subtle);
+  --color-tone-blue: var(--color-brand);
+  --color-tone-blue-subtle: var(--color-brand-subtle);
+  --color-tone-amber: var(--color-warning);
+  --color-tone-amber-subtle: var(--color-warning-subtle);
+  --color-tone-violet: #8b5cf6;
+  --color-tone-violet-subtle: rgba(139, 92, 246, 0.12);
+  --color-tone-cyan: var(--color-info);
+  --color-tone-cyan-subtle: var(--color-info-subtle);
+
+  /* Surface — Layered elevation system */
+  --color-bg: #06090f;
+  --color-bg-subtle: #0a0f1a;
+  --color-surface-1: #0d131f;
+  --color-surface-2: #111827;
+  --color-surface-3: #182033;
+  --color-surface-4: #1f2a42;
+  --color-surface-elevated: #25324a;
+
+  /* Border — Subtle division */
+  --color-border: #1e293f;
+  --color-border-hover: #2a3a5c;
+  --color-border-focus: var(--color-brand);
+  --color-border-subtle: #151d30;
+
+  /* Text — Hierarchy */
+  --color-text: #f1f4fa;
+  --color-text-strong: #ffffff;
+  --color-text-secondary: #9aa4b8;
+  --color-text-muted: #6b7690;
+  --color-text-faint: #4a546e;
+  --color-text-inverse: #06090f;
+
+  /* Overlay */
+  --color-overlay: rgba(6, 9, 15, 0.7);
+  --color-overlay-strong: rgba(6, 9, 15, 0.9);
+
+  /* Chart palette — categorical, colorblind-safe */
+  --color-chart-1: #3b82f6;
+  --color-chart-2: #10b981;
+  --color-chart-3: #f59e0b;
+  --color-chart-4: #ef4444;
+  --color-chart-5: #8b5cf6;
+  --color-chart-6: #06b6d4;
+  --color-chart-7: #f97316;
+  --color-chart-8: #ec4899;
+
+  /* --------------------------------------------------------------------------
+     TYPOGRAPHY — Systematic scale with fluid clamping
+     ----------------------------------------------------------------------- */
+
+  /* Font families */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  /* Font sizes — clamp(min, preferred, max) for fluid scaling */
+  --text-xs: clamp(10.5px, 0.625rem + 0.1vw, 11px);
+  --text-sm: clamp(12px, 0.75rem + 0.1vw, 13px);
+  --text-base: clamp(13.5px, 0.875rem + 0.1vw, 14.5px);
+  --text-lg: clamp(15px, 1rem + 0.1vw, 16px);
+  --text-xl: clamp(18px, 1.25rem + 0.15vw, 20px);
+  --text-2xl: clamp(22px, 1.5rem + 0.2vw, 26px);
+  --text-3xl: clamp(28px, 2rem + 0.3vw, 34px);
+  --text-4xl: clamp(36px, 2.5rem + 0.4vw, 44px);
+
+  /* Font weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* Line heights */
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* Letter spacing */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+  --tracking-wider: 0.08em;
+  --tracking-widest: 0.12em;
+
+  /* Semantic type roles — use these instead of raw sizes */
+  --type-display: var(--text-4xl) / var(--leading-tight) var(--font-display) var(--font-extrabold) var(--tracking-tight);
+  --type-h1: var(--text-3xl) / var(--leading-tight) var(--font-sans) var(--font-bold) var(--tracking-tight);
+  --type-h2: var(--text-2xl) / var(--leading-snug) var(--font-sans) var(--font-semibold) var(--tracking-tight);
+  --type-h3: var(--text-xl) / var(--leading-snug) var(--font-sans) var(--font-semibold) var(--tracking-normal);
+  --type-h4: var(--text-lg) / var(--leading-normal) var(--font-sans) var(--font-semibold) var(--tracking-normal);
+  --type-body-lg: var(--text-lg) / var(--leading-relaxed) var(--font-sans) var(--font-normal) var(--tracking-normal);
+  --type-body: var(--text-base) / var(--leading-normal) var(--font-sans) var(--font-normal) var(--tracking-normal);
+  --type-body-sm: var(--text-sm) / var(--leading-normal) var(--font-sans) var(--font-normal) var(--tracking-normal);
+  --type-label: var(--text-xs) / var(--leading-normal) var(--font-sans) var(--font-semibold) var(--tracking-wider);
+  --type-caption: var(--text-xs) / var(--leading-normal) var(--font-sans) var(--font-normal) var(--tracking-wide);
+  --type-mono: var(--text-sm) / var(--leading-normal) var(--font-mono) var(--font-medium) var(--tracking-normal);
+  --type-mono-sm: var(--text-xs) / var(--leading-normal) var(--font-mono) var(--font-medium) var(--tracking-normal);
+  --type-mono-lg: var(--text-lg) / var(--leading-tight) var(--font-mono) var(--font-bold) var(--tracking-tight);
+
+  /* --------------------------------------------------------------------------
+     SPACING — 4px base unit, systematic scale
+     ----------------------------------------------------------------------- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Semantic spacing */
+  --space-inset-xs: var(--space-2);
+  --space-inset-sm: var(--space-3);
+  --space-inset: var(--space-4);
+  --space-inset-lg: var(--space-6);
+  --space-inset-xl: var(--space-8);
+
+  --space-stack-xs: var(--space-1);
+  --space-stack-sm: var(--space-2);
+  --space-stack: var(--space-3);
+  --space-stack-lg: var(--space-4);
+  --space-stack-xl: var(--space-6);
+
+  --space-inline-xs: var(--space-1);
+  --space-inline-sm: var(--space-2);
+  --space-inline: var(--space-3);
+  --space-inline-lg: var(--space-4);
+  --space-inline-xl: var(--space-6);
+
+  --space-section: var(--space-8);
+  --space-section-lg: var(--space-12);
+
+  /* --------------------------------------------------------------------------
+     BORDER RADIUS
+     ----------------------------------------------------------------------- */
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* --------------------------------------------------------------------------
+     SHADOWS — Layered elevation (0-5)
+     ----------------------------------------------------------------------- */
+  --shadow-0: none;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.25), 0 1px 3px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.25);
+
+  /* Colored shadows for brand interactions */
+  --shadow-brand: 0 4px 16px rgba(59, 130, 246, 0.3), 0 2px 6px rgba(59, 130, 246, 0.15);
+  --shadow-brand-lg: 0 8px 32px rgba(59, 130, 246, 0.35), 0 4px 12px rgba(59, 130, 246, 0.2);
+  --shadow-danger: 0 4px 16px rgba(239, 68, 68, 0.3), 0 2px 6px rgba(239, 68, 68, 0.15);
+  --shadow-success: 0 4px 16px rgba(16, 185, 129, 0.3), 0 2px 6px rgba(16, 185, 129, 0.15);
+
+  /* Focus ring — accessible, consistent */
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-brand);
+  --focus-ring-inset: inset 0 0 0 2px var(--color-brand);
+
+  /* --------------------------------------------------------------------------
+     MOTION — Duration + Easing tokens
+     ----------------------------------------------------------------------- */
+  --duration-instant: 0ms;
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 400ms;
+  --duration-slowest: 500ms;
+
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* Semantic motion */
+  --transition-micro: var(--duration-fast) var(--ease-out);
+  --transition-standard: var(--duration-normal) var(--ease-out);
+  --transition-emphasized: var(--duration-slow) var(--ease-out);
+  --transition-page: var(--duration-slower) var(--ease-in-out);
+  --transition-spring: var(--duration-slow) var(--ease-spring);
+
+  /* --------------------------------------------------------------------------
+     Z-INDEX — Layering system
+     ----------------------------------------------------------------------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-popover: 500;
+  --z-tooltip: 600;
+  --z-toast: 700;
+  --z-command: 800;
+
+  /* --------------------------------------------------------------------------
+     BREAKPOINTS
+     ----------------------------------------------------------------------- */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+
+  /* Container max-widths */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1440px;
+  --container-full: 100%;
+
+  /* --------------------------------------------------------------------------
+     LAYOUT — Sidebar, header dimensions
+     ----------------------------------------------------------------------- */
+  --sidebar-width: 280px;
+  --sidebar-width-collapsed: 72px;
+  --header-height: 56px;
+  --header-height-mobile: 52px;
+
+  /* --------------------------------------------------------------------------
+     OPACITY
+     ----------------------------------------------------------------------- */
+  --opacity-disabled: 0.4;
+  --opacity-hover: 0.8;
+  --opacity-active: 0.6;
+  --opacity-overlay: 0.5;
+  --opacity-overlay-strong: 0.7;
+}
+
+/* ==========================================================================
+   REDUCED MOTION — Respect user preference globally
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+    --duration-slowest: 0ms;
+    --transition-micro: 0ms;
+    --transition-standard: 0ms;
+    --transition-emphasized: 0ms;
+    --transition-page: 0ms;
+    --transition-spring: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   HIGH CONTRAST MODE — Windows HCM support
+   ========================================================================== */
+@media (forced-colors: active) {
+  :root {
+    --color-brand: CanvasText;
+    --color-brand-hover: CanvasText;
+    --color-brand-subtle: transparent;
+    --color-success: CanvasText;
+    --color-warning: CanvasText;
+    --color-danger: CanvasText;
+    --color-border: CanvasText;
+    --color-border-hover: CanvasText;
+    --color-bg: Canvas;
+    --color-surface-1: Canvas;
+    --color-surface-2: Canvas;
+    --color-surface-3: Canvas;
+    --color-text: CanvasText;
+    --color-text-secondary: CanvasText;
+    --color-text-muted: CanvasText;
+    --shadow-sm: none;
+    --shadow: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --focus-ring: 0 0 0 2px CanvasText;
+  }
+
+  .btn,
+  .field select,
+  .field input,
+  .chip,
+  .card {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   COLOR SCHEME — Dark only for this app
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+}

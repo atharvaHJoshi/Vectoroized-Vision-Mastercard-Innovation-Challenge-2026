@@ -1,51 +1,129 @@
-# SovereignGuard — reproducible container.
-#
-# Deliberately based on slim-bookworm with no build toolchain: the ML core is
-# pure numpy, so there is nothing to compile. The image builds in seconds and
-# has a small attack surface, which matters for something positioned as a
-# security tool.
+# ============================================================
+# SovereignGuard — production container
+# Next.js frontend + Python backend
+# ============================================================
+
 FROM python:3.11-slim-bookworm
 
 LABEL org.opencontainers.image.title="SovereignGuard" \
       org.opencontainers.image.description="AI Red Team / Blue Team payment-security laboratory" \
       org.opencontainers.image.licenses="MIT"
 
+# ------------------------------------------------------------
+# Environment
+# ------------------------------------------------------------
+
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
-    SG_HOST=0.0.0.0 \
-    SG_PORT=8000 \
-    # Keep SQLite off any bind-mounted volume: network and virtiofs mounts
-    # frequently lack the POSIX locking SQLite needs, which surfaces as
-    # "disk I/O error" on first write.
-    SG_STATE_DIR=/var/lib/sovereignguard
+    NODE_ENV=production \
+    SG_HOST=127.0.0.1 \
+    SG_PORT=8001 \
+    SG_SEED=1 \
+    SG_API_URL=http://127.0.0.1:8001
 
 WORKDIR /app
 
-# Dependencies first, so edits to source do not invalidate the layer.
+# ------------------------------------------------------------
+# System dependencies
+# ------------------------------------------------------------
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        nodejs \
+        npm \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# ------------------------------------------------------------
+# Python dependencies
+# ------------------------------------------------------------
+
 COPY requirements.txt ./
+
 RUN pip install --no-cache-dir -r requirements.txt
+
+# ------------------------------------------------------------
+# SovereignGuard backend
+# ------------------------------------------------------------
 
 COPY sovereignguard/ ./sovereignguard/
 COPY experiments/ ./experiments/
 COPY data/attack_taxonomy.json ./data/attack_taxonomy.json
 COPY sg.py README.md LICENSE ./
 
-RUN mkdir -p /var/lib/sovereignguard /app/data/synthetic /app/data/attacks \
-             /app/data/evaluation /app/models /app/experiments/results \
- && useradd --create-home --shell /usr/sbin/nologin sg \
- && chown -R sg:sg /app /var/lib/sovereignguard
+# ------------------------------------------------------------
+# Next.js frontend
+# ------------------------------------------------------------
+
+COPY frontend/package.json ./frontend/package.json
+COPY frontend/package-lock.json ./frontend/package-lock.json
+COPY frontend/next.config.js ./frontend/next.config.js
+COPY frontend/pages/ ./frontend/pages/
+COPY frontend/components/ ./frontend/components/
+COPY frontend/lib/ ./frontend/lib/
+COPY frontend/styles/ ./frontend/styles/
+COPY frontend/views/ ./frontend/views/
+
+# ------------------------------------------------------------
+# Install + build frontend
+# ------------------------------------------------------------
+
+WORKDIR /app/frontend
+
+RUN npm ci
+
+RUN npm run build
+
+# ------------------------------------------------------------
+# Application directories
+# ------------------------------------------------------------
+
+WORKDIR /app
+
+RUN mkdir -p \
+    /var/lib/sovereignguard \
+    /app/data/synthetic \
+    /app/data/attacks \
+    /app/data/evaluation \
+    /app/models \
+    /app/experiments/results
+
+# ------------------------------------------------------------
+# Non-root user
+# ------------------------------------------------------------
+
+RUN useradd \
+        --create-home \
+        --shell /usr/sbin/nologin \
+        sg \
+    && chown -R sg:sg /app /var/lib/sovereignguard
+
+# ------------------------------------------------------------
+# Runtime user
+# ------------------------------------------------------------
+
 USER sg
 
-# Fail the build if the package cannot import or the taxonomy is inconsistent.
+# ------------------------------------------------------------
+# Backend verification
+# ------------------------------------------------------------
+
 RUN python -c "from sovereignguard import taxonomy; taxonomy.validate(); \
 import sovereignguard.pipeline; print('SovereignGuard import + taxonomy OK')"
 
+# ------------------------------------------------------------
+# Render public port
+# ------------------------------------------------------------
+
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD python -c "import urllib.request,sys; \
-sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=4).status==200 else 1)"
+# ------------------------------------------------------------
+# Startup script
+# ------------------------------------------------------------
 
-ENTRYPOINT ["python", "sg.py"]
-CMD ["serve", "--host", "0.0.0.0", "--port", "8000"]
+COPY --chown=sg:sg start-render.sh /app/start-render.sh
+
+RUN chmod +x /app/start-render.sh
+
+ENTRYPOINT ["/app/start-render.sh"]
